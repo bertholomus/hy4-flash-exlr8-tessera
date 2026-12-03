@@ -15,6 +15,10 @@ Turnkey [Tessera](https://github.com/kindlingai/tessera) recipes by **Bertholomu
 | **1× DGX Spark (128 GB)** | [`dgx-spark-1x/`](dgx-spark-1x/README.md) | `k4` | **5M (`5× 1M`, `5` slots)** | **47.6 / 22.4 / 59.9 / 67.0 tok/s** | **32.9 / 50.2 / 49.4 / 73.8 tok/s** | **809 / 950 / 936 tok/s** | **Count-200 3/3 · 128K PASS · 0 suspect** |
 | **2× DGX Spark TP=2 (256 GB)** | [`dgx-spark-2x/`](dgx-spark-2x/README.md) | `k4` | **11M (`11× 1M`, `12M` proven)** | **71.7 / 32.4 / 92.7 / 102.9 tok/s** | **48.9 / 81.5 / 100.5 / 122.5 tok/s** | **1,154 / 1,508 / 1,525 tok/s** | **Count-200 3/3 · 128K PASS · 0 suspect** |
 
+## KL Divergence vs. VRAM (Recipe Spots)
+
+![Hy4-flash EXLR8 KL Divergence vs VRAM](docs/kl-curve.png)
+
 ## Recipe Cards
 
 ### 1× RTX PRO 6000 Blackwell (96 GB) — `3× 1M` INT4 KV
