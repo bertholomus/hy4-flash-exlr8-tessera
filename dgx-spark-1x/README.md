@@ -35,4 +35,6 @@ tesserax 0.8.18, 2026-12-22, thinking off. We ran the benchmark before and after
 - Of 124 answers we could check, 123 were right. All 16 picture answers were right.
 - The longest wait was 58 minutes, and 9 requests took more than 30 minutes. tesserax serves short prompts first, so very long prompts can wait a long time when all 16 sessions are busy.
 
+We checked it again on tesserax 0.8.20 (2026-12-23) with a shorter test. 16 sessions finished 126 requests with no errors, 44 of 45 checked answers and all 5 picture answers were right, and at least 10 GiB of memory stayed free. Speed was about the same.
+
 An older version of this recipe set 5,242,880 KV tokens. That is too much for one Spark on current tesserax, so please use this one.
