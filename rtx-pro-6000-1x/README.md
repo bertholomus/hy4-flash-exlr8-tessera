@@ -76,7 +76,7 @@ tesserax --model ./Hy4-flash-exlr8 serve \
 ## Other sizes
 
 - Running on a single DGX Spark? See the [1× DGX Spark Tessera recipe](../dgx-spark-1x/README.md) (`5× 1M` INT4 KV, `47.6 tok/s` code).
-- Running across two DGX Sparks? See the [2× DGX Spark TP=2 Tessera recipe](../dgx-spark-2x/README.md) (`11× 1M` INT4 KV, `71.7 tok/s` code).
+- Running across two DGX Sparks? See the [2× DGX Spark TP=2 Tessera recipe](../dgx-spark-2x/README.md) (8,388,608 INT4 KV, 72.1 tok/s code).
 
 ## Help
 
