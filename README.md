@@ -4,7 +4,13 @@ Recipes by Bertholomus AI for running Tencent Hy4-Flash (220B-A12B) with [Tesser
 
 ## Tested recipes
 
-Copy the command for your hardware. The first start downloads the weights. Add `--host 0.0.0.0 --port 8000` to reach the server from other machines.
+Install tesserax 0.8.18 or newer. If `tesserax --version` shows an older one:
+
+```bash
+npm install -g @kindlingai/tessera@latest
+```
+
+Then copy the command for your hardware. The first start downloads the weights. Add `--host 0.0.0.0 --port 8000` to reach the server from other machines.
 
 <!-- recipes:start -->
 | Hardware | Recipe | KV tokens | Sessions | Needs tesserax |
