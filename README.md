@@ -15,7 +15,16 @@ Then copy the command for your hardware. The first start downloads the weights. 
 <!-- recipes:start -->
 | Hardware | Recipe | KV tokens | Sessions | Needs tesserax |
 |---|---|---|---|---|
+| 1x DGX Spark | [Hy4-Flash k4](dgx-spark-1x/) | 3,145,728 int4 | 16 | 0.8.18 or newer |
 | Mac Studio, 256 GB | [Hy4-Flash k4](mac-studio-256gb/) | 4,194,304 bf16 | 16 | 0.8.18 or newer |
+
+**1x DGX Spark: Hy4-Flash k4**
+
+```bash
+tesserax --recipe git+https://github.com/bertholomus/hy4-flash-exlr8-tessera#a75af6cd29a64f6371cac5dbd3a63216358ad344 serve
+```
+
+Tested: 2026-12-22 with tesserax 0.8.18. 16 sessions ran for 65 minutes: 356 requests finished with no errors, with prompts up to 158K tokens and at least 10 GiB of memory free. With all 16 sessions busy, the longest wait was 58 minutes.
 
 **Mac Studio, 256 GB: Hy4-Flash k4**
 
