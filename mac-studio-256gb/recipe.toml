@@ -1,0 +1,33 @@
+# title: Hy4-Flash k4
+# hardware: Mac Studio, 256 GB
+# min_tesserax: 0.8.18
+# tested: 2026-12-22 on an M5 Ultra with tesserax 0.8.18. 16 sessions ran for 138 minutes: 905 requests finished, with prompts up to 158K tokens and memory never under 37% free. Another 11 prompts of about 128K waited over an hour and hit our test client's time limit.
+name = "hy4-flash"
+
+[config."generation_config.json"]
+min_p = 0.05
+temperature = 0.6
+top_k = 20
+top_p = 0.95
+
+[lower]
+barred = ["lanes_bf16"]
+compute = "bf16"
+
+[serve]
+kv_cache_tokens = 4194304
+kv_dtype = "bf16"
+manifest = "k4"
+max_batch_rows = 2048
+max_model_len = 1048576
+mtp = 5
+no_host_embed = true
+reuse_prefix = true
+sampling_defaults = "model"
+served_model_name = "hy4-flash"
+slots = 16
+spec_adaptive = true
+task = "generate"
+
+[weights]
+hf = "kindlingai/Hy4-flash-exlr8-k2-k3-k4@e423a8517d2ea804d40bece8ec4929e6ff7f73b9"

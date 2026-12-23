@@ -1,5 +1,7 @@
 # Hy4-flash on 1× DGX Spark (Tessera · EXLR8 k4)
 
+> **Being retested.** This page is from 2026-12-02 and tesserax 0.5.1. 5,242,880 KV tokens is too much for one Spark on current tesserax: in our 2026-12-22 test on 0.8.18, 4,253,696 tokens left only 4.2 GiB of memory free. Use a smaller `kv_cache_tokens`. We are testing 3,145,728 with 16 sessions and will update this recipe when it passes.
+
 ![Recipe Card](docs/card.png)
 
 Native single-Spark CUDA inference for **Tencent Hy4-flash (220B-A12B)** — 155.5B MoE backbone (all-K4 EXLR8), 63.5B Engram table, 0.43B native BF16 vision tower, and 0.85B built-in **DFly2** speculative drafter — on **1× NVIDIA DGX Spark (GB10, 128 GB)** with **5M (`5× 1M`) pooled INT4 KV**, MXFP8 weights, BF16 compute, and continuous-batched **BatchDfly** using [Tessera](https://github.com/kindlingai/tessera) (**zero env vars required**).

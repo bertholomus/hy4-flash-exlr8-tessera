@@ -1,5 +1,7 @@
 # Hy4-flash on 2× DGX Spark TP=2 (Tessera · EXLR8 k4)
 
+> **Being retested.** This page is from 2026-12-02 and tesserax 0.5.1. We are testing 8,388,608 KV tokens with 16 sessions on current tesserax, to leave more memory free. We will update this recipe when it passes.
+
 ![Recipe Card](docs/card.png)
 
 Native tensor-parallel (`TP=2`) CUDA inference for **Tencent Hy4-flash (220B-A12B)** — 155.5B MoE backbone (all-K4 EXLR8), 63.5B Engram table, 0.43B native BF16 vision tower, and 0.85B built-in **DFly2** speculative drafter — across **two NVIDIA DGX Sparks (256 GB total)** linked over ConnectX-7 RoCEv2 (`--sums arx`) with **11M (`11× 1M`) pooled INT4 KV**, MXFP8 weights, BF16 compute, and continuous-batched **BatchDfly** using [Tessera](https://github.com/kindlingai/tessera) (**zero env vars required**).

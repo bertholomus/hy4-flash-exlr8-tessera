@@ -1,5 +1,7 @@
 # Hy4-flash on 1× RTX PRO 6000 Blackwell (Tessera · EXLR8 bit350-v3)
 
+> **Being retested.** This page is from 2026-12-02 and tesserax 0.5.1. We will retest it on tesserax 0.8.20 and update this recipe when it passes.
+
 ![Recipe Card](docs/card.png)
 
 Native single-GPU CUDA inference for **Tencent Hy4-flash (220B-A12B)** — 155.5B MoE backbone, 63.5B Engram table, 0.43B native BF16 vision tower, and 0.85B built-in **DFly2** speculative drafter — on **1× NVIDIA RTX PRO 6000 Blackwell (96 GB)** with **3M (`3× 1M`) pooled INT4 KV**, MXFP8 weights, BF16 compute, and continuous-batched **BatchDfly** using [Tessera](https://github.com/kindlingai/tessera) (**zero env vars required**).
