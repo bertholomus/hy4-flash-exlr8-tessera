@@ -1,0 +1,82 @@
+{
+ "name": "Hy4-Flash",
+ "sub": "Tencent's 220B mixture of experts, 12B active. Reads text and pictures.",
+ "weights": [
+  {
+   "title": "EXLR8 k4",
+   "on": "DGX Spark, Mac Studio"
+  },
+  {
+   "title": "EXLR8 bit350-v3",
+   "on": "RTX PRO 6000"
+  }
+ ],
+ "businessmark": [
+  {
+   "title": "EXLR8 k4",
+   "businessmark": "hy4-flash-exlr8-k4-tp1",
+   "on": "1x DGX Spark"
+  }
+ ],
+ "businessmark_note": "This run used INT4 KV, as the Spark recipes here do.",
+ "curve": {
+  "title": "How close these weights stay to the original",
+  "sub": "KL divergence from Tencent's BF16 model. Lower is closer. 0 is the original model.",
+  "x": "GPU memory for the weights, GiB",
+  "y": "KL divergence",
+  "points": [
+   [
+    52.1,
+    0.404
+   ],
+   [
+    56.4,
+    0.265
+   ],
+   [
+    60.8,
+    0.318
+   ],
+   [
+    65.1,
+    0.278
+   ],
+   [
+    69.4,
+    0.1564
+   ],
+   [
+    78.1,
+    0.2111
+   ]
+  ],
+  "used": [
+   [
+    69.4,
+    0.1564,
+    "bit350-v3",
+    "KL 0.156"
+   ],
+   [
+    78.1,
+    0.2111,
+    "k4",
+    "KL 0.211"
+   ]
+  ],
+  "xr": [
+   50,
+   82
+  ],
+  "yr": [
+   0,
+   0.45
+  ],
+  "foot": "Our own test on Tessera, with MXFP8 dense layers. The 78.7 GiB of lookup tables on disk are not counted."
+ },
+ "weights_text": [
+  "| Weights | Used on | GPU memory | KL divergence | Same next word as the original |\n|---|---|---|---|---|\n| **EXLR8 k4** | DGX Spark, Mac Studio | 78.1 GiB | 0.211 | 88.2% |\n| **EXLR8 bit350-v3** | RTX PRO 6000 | 69.4 GiB | 0.156 | 88.2% |",
+  "In this test the smaller bit350-v3 came out closer to the original than k4. These are our own numbers. [QuantMark](https://github.com/kindlingai/quantmark), a benchmark for quantized weights, has not scored this model yet.",
+  "**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. k4 means 4 bits per expert weight, and bit350 means 3.5 on average."
+ ]
+}

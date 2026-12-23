@@ -1,6 +1,12 @@
 # Hy4-Flash recipes for Tessera
 
-Recipes by Bertholomus AI for running Tencent Hy4-Flash (220B-A12B) with [Tessera](https://github.com/kindlingai/tessera). Each recipe pins its weights to one commit and states its KV size, so it runs the same way every time.
+<!-- banner:start -->
+![Hy4-Flash recipes for Tessera](docs/banner.svg)
+<!-- banner:end -->
+
+Tested settings for running Hy4-Flash with [Tessera](https://github.com/kindlingai/tessera). Each recipe pins its weights to one commit and states its KV size, so it runs the same way every time.
+
+**[Speed](#measured-speed) · [Run it](#run-a-recipe) · [Connect your app](#connect-your-app) · [Answer quality](#answer-quality) · [The weights](#the-weights) · [License](#license)**
 
 ## Measured speed
 
@@ -23,7 +29,7 @@ The table shows the oldest tesserax each recipe works with. To install 0.8.20:
 npm install -g @kindlingai/tessera@0.8.20
 ```
 
-Then copy the command for your hardware below. The first start downloads the weights. Add `--host 0.0.0.0 --port 8000` to reach the server from other machines.
+Then copy the command for your hardware. The first start downloads the weights. Keep them on a local SSD, because Hy4-Flash reads its 84 GB lookup tables while it answers.
 
 <!-- recipes:start -->
 ### 1x DGX Spark: Hy4-Flash k4
@@ -73,14 +79,44 @@ Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 with tesserax 0.8.20. 8 sessi
 **[Recipe and full results](rtx-pro-6000-1x/)**
 <!-- recipes:end -->
 
-## Quality against memory
+## Connect your app
 
-![Hy4-Flash KL divergence against memory](docs/kl-curve.png)
+Any app that speaks the OpenAI API works. Start the recipe with `--host 0.0.0.0 --port 8000`, then use `http://<your-machine>:8000/v1` as the address and `hy4-flash` as the model name.
+
+```bash
+curl http://localhost:8000/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model": "hy4-flash", "messages": [{"role": "user", "content": "Write a haiku about winter."}]}'
+```
+
+<!-- quality:start -->
+## Answer quality
+
+### BusinessMark
+
+[![BusinessMark results](docs/businessmark.svg)](https://github.com/kindlingai/businessmark/blob/main/leaderboard/LEADERBOARD.md)
+
+[BusinessMark](https://github.com/kindlingai/businessmark) gives the model office jobs such as bookkeeping and booking calls. The strictest number is the first one: a job counts only when all 3 tries are right. This run used INT4 KV, as the Spark recipes here do.
+<!-- quality:end -->
+
+<!-- weights:start -->
+## The weights
+
+![How close these weights stay to the original](docs/weights.svg)
+
+| Weights | Used on | GPU memory | KL divergence | Same next word as the original |
+|---|---|---|---|---|
+| **EXLR8 k4** | DGX Spark, Mac Studio | 78.1 GiB | 0.211 | 88.2% |
+| **EXLR8 bit350-v3** | RTX PRO 6000 | 69.4 GiB | 0.156 | 88.2% |
+
+In this test the smaller bit350-v3 came out closer to the original than k4. These are our own numbers. [QuantMark](https://github.com/kindlingai/quantmark), a benchmark for quantized weights, has not scored this model yet.
+
+**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. k4 means 4 bits per expert weight, and bit350 means 3.5 on average.
+<!-- weights:end -->
 
 ## Links
 
 - Every recipe and its numbers: [bertholomus.com/recipes](https://bertholomus.com/recipes/)
-- The engine: [kindlingai/tessera](https://github.com/kindlingai/tessera)
 - Help: [Kindling AI Discord](https://discord.gg/8EAvYPV2rE)
 - Weights: [kindlingai/Hy4-flash-exlr8-k2-k3-k4](https://huggingface.co/kindlingai/Hy4-flash-exlr8-k2-k3-k4)
 - The same model on gr8: [hy4-flash-exlr8-gr8](https://github.com/bertholomus/hy4-flash-exlr8-gr8)
