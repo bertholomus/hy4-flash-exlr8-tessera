@@ -16,6 +16,7 @@ Then copy the command for your hardware. The first start downloads the weights. 
 | Hardware | Recipe | KV tokens | Sessions | Needs tesserax |
 |---|---|---|---|---|
 | 1x DGX Spark | [Hy4-Flash k4](dgx-spark-1x/) | 3,145,728 int4 | 16 | 0.8.18 or newer |
+| 2x DGX Spark, 256 GB | [Hy4-Flash k4](dgx-spark-2x/) | 8,388,608 int4 | 16 | 0.8.20 or newer |
 | Mac Studio, 256 GB | [Hy4-Flash k4](mac-studio-256gb/) | 4,194,304 bf16 | 16 | 0.8.18 or newer |
 
 **1x DGX Spark: Hy4-Flash k4**
@@ -25,6 +26,12 @@ tesserax --recipe git+https://github.com/bertholomus/hy4-flash-exlr8-tessera#eff
 ```
 
 Tested: 2026-12-22 with tesserax 0.8.18. 16 sessions ran for 65 minutes: 356 requests finished with no errors, with prompts up to 158K tokens and at least 10 GiB of memory free. With all 16 sessions busy, the longest wait was 58 minutes. Also checked on 0.8.20.
+
+**2x DGX Spark, 256 GB: Hy4-Flash k4**
+
+Needs 2 tesserax processes, one per machine or GPU. See [dgx-spark-2x/README.md](dgx-spark-2x/README.md) for the commands. The recipe is `git+https://github.com/bertholomus/hy4-flash-exlr8-tessera#88c530a08617848091ef9bf9ba0f4229d5d77673`.
+
+Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 54 minutes: 501 requests finished with no errors, with prompts up to 158K tokens and at least 15 GiB of memory free on each Spark. With all 16 sessions busy, the longest wait was 49 minutes.
 
 **Mac Studio, 256 GB: Hy4-Flash k4**
 
