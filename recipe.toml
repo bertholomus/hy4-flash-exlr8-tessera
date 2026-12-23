@@ -1,7 +1,7 @@
 # title: Hy4-Flash k4
 # hardware: 1x DGX Spark
 # min_tesserax: 0.8.18
-# tested: 2026-12-22 with tesserax 0.8.18. 16 sessions ran for 65 minutes: 356 requests finished with no errors, with prompts up to 158K tokens and at least 10 GiB of memory free. With all 16 sessions busy, the longest wait was 58 minutes.
+# tested: 2026-12-22 with tesserax 0.8.18. 16 sessions ran for 65 minutes: 356 requests finished with no errors, with prompts up to 158K tokens and at least 10 GiB of memory free. With all 16 sessions busy, the longest wait was 58 minutes. Also checked on 0.8.20.
 name = "hy4-flash"
 
 [weights]
