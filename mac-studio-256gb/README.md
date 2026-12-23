@@ -35,4 +35,5 @@ Both runs passed count to 200 (3 of 3) and found the hidden fact in a 128K promp
 - 905 requests finished. Memory never went under 37% free and stayed level.
 - Of 297 answers we could check, 294 were right. All 51 picture answers were right.
 - 11 prompts of about 128K waited more than an hour and hit our test client's time limit. tesserax serves short prompts first, so very long prompts can wait a long time when all 16 sessions are busy.
-- We ran this test with a higher KV limit (8,576,000). The server actually used 4,198,400 tokens, so this recipe claims 4,194,304.
+- We ran this test on 0.8.18 with a higher KV limit (8,576,000). The server used 4,198,400 tokens, so this recipe sets 4,194,304.
+- We checked this exact recipe again on 0.8.20 (2026-12-23) with 16 sessions for 24 minutes. All 139 requests finished, with at least 48% of memory free. Of 50 answers we could check, 49 were right.
