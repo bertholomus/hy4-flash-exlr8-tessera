@@ -1,92 +1,40 @@
-# Hy4-flash on 1× RTX PRO 6000 Blackwell (Tessera · EXLR8 bit350-v3)
+# Hy4-Flash on one RTX PRO 6000
 
-> **Being retested.** This page is from 2026-12-02 and tesserax 0.5.1. We will retest it on tesserax 0.8.20 and update this recipe when it passes.
+Runs Hy4-Flash bit350-v3 with 3,145,728 tokens of INT4 KV shared by up to 8 sessions, up to 1M tokens of context per session, and the built-in DFly2 drafter. It reads pictures too.
 
-![Recipe Card](docs/card.png)
+## Run it
 
-Native single-GPU CUDA inference for **Tencent Hy4-flash (220B-A12B)** — 155.5B MoE backbone, 63.5B Engram table, 0.43B native BF16 vision tower, and 0.85B built-in **DFly2** speculative drafter — on **1× NVIDIA RTX PRO 6000 Blackwell (96 GB)** with **3M (`3× 1M`) pooled INT4 KV**, MXFP8 weights, BF16 compute, and continuous-batched **BatchDfly** using [Tessera](https://github.com/kindlingai/tessera) (**zero env vars required**).
+You need one RTX PRO 6000 (96 GB), about 230 GB free on a fast local disk, the NVIDIA CUDA toolkit, and tesserax 0.8.20 or newer. tesserax compiles its GPU code with the toolkit and does not start without it. Our test PC has 128 GB of memory.
 
-## Results
+Keep the weights on a local NVMe disk. Hy4-Flash reads its 84 GB lookup tables while it answers. With those tables on a network drive, we got only about 4 tok/s.
 
-Measured 2026-12-02 on 1× NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (96 GB, `sm_120`) using `bench.py --effort no_think`:
-
-- **Decode (`C=1`, BatchDfly `k=5`):** **`217.1 tok/s`** code, **`99.5 tok/s`** prose, **`262.3 tok/s`** structured, **`290.7 tok/s`** counting (`TTFT 60 ms`).
-- **Continuous-Batched Concurrency:** **`155.7 tok/s`** (`C=1`), **`223.4 tok/s`** (`C=2`), **`248.6 tok/s`** (`C=4`), **`308.2 tok/s`** (`C=8`).
-- **Cold Prefill:** **`3,006 tok/s`** at 8K (`2.73 s`), **`3,700 tok/s`** at 32K (`8.85 s`), **`3,271 tok/s`** at 128K (`39.99 s`).
-- **Memory & Headroom:** **`90,904–91,378 / 97,887 MiB`** live VRAM (**`5.7–6.2 GiB`** free headroom) with full **`3M` (`3,145,728`) INT4 KV** (`4` slots) + DFly2 + vision-bf16 loaded; zero prefill warm warnings.
-- **Quality & Correctness:** **GSM8K `98.0%` (`245/250`)**, **HumanEval `95.7%` (`157/164`)**, **128K Needle PASS (`130,907` tok)**, **Count-200 PASS (3/3)**, **`0` suspect**.
-
-![KL Divergence vs VRAM](docs/kl-curve.png)
-
-## Quickstart
-
-1. Install **Tessera** (`kindlingai/tessera` `main` `a3bbeebd+` / `v0.5.1+`):
+The main [README](https://github.com/bertholomus/hy4-flash-exlr8-tessera#readme) has the one-line command. From a clone of this repo:
 
 ```bash
-curl -fsSL https://github.com/kindlingai/tessera/releases/latest/download/install.sh | sh
+tesserax --recipe ./rtx-pro-6000-1x serve
 ```
 
-2. Download the pinned EXLR8 weights ([kindlingai/Hy4-flash-exlr8-k2-k3-k4](https://huggingface.co/kindlingai/Hy4-flash-exlr8-k2-k3-k4)):
+The first start downloads about 225 GB. Add `--host 0.0.0.0 --port 8000` to reach the server from other machines.
 
-```bash
-hf download kindlingai/Hy4-flash-exlr8-k2-k3-k4 \
-  --revision e423a8517d2ea804d40bece8ec4929e6ff7f73b9 \
-  --local-dir ./Hy4-flash-exlr8
-```
+## Measured speed
 
-3. Start the OpenAI-compatible server (or pass `--recipe recipe.toml`):
+RTX PRO 6000 Blackwell Max-Q at 325 W, tesserax 0.8.20, 2026-12-23, thinking off. These are from the benchmark after the load test.
 
-```bash
-tesserax --model ./Hy4-flash-exlr8 serve \
-  --host 0.0.0.0 --port 8100 \
-  --manifest bit350-v3 \
-  --weight-dtype mxfp8 \
-  --dtype :operand=bf16 \
-  --kv-dtype int4 \
-  --max-model-len 1048576 \
-  --kv-cache-tokens 3145728 \
-  --slots 4 \
-  --max-batch-rows 1024 \
-  --mtp 5 \
-  --spec-len 5 \
-  --served-model-name hy4-flash
-```
+| Test | Result |
+|---|---|
+| One session, code | 213.4 tok/s |
+| One session, prose | 117.4 tok/s |
+| One session, structured output | 271.1 tok/s |
+| 2 / 4 / 8 sessions, total | 254.2 / 367.9 / 448.9 tok/s |
+| Reading an 8K / 32K / 128K prompt | 4,605 / 4,738 / 4,424 tok/s |
 
-## What you need
+Right after the start, before the load test, 2 and 4 sessions were much slower: 67 and 147 tok/s in total. The other results were about the same.
 
-- **1× NVIDIA RTX PRO 6000 Blackwell (96 GB)** (`sm_120`)
-- **~128 GB** host RAM (or fast local NVMe for the 84 GB Engram table)
-- **~252 GB** free NVMe for the full EXLR8 pack (or ~147 GB for `dense` + `index` + `k3` + `k4` + `engram`)
-- **Tessera** (`kindlingai/tessera` `main` `a3bbeebd+` / `v0.5.1+`)
+## Load test
 
-## Settings
+8 sessions ran for 43 minutes with a mix of short, 8K, 32K and 128K prompts and pictures.
 
-| Flag | Value | Purpose |
-|---|---|---|
-| `--manifest` | `bit350-v3` | Empirical KL-guided 3.50 bpw routed + K4 shared + MXFP8 dense |
-| `--weight-dtype` | `mxfp8` | MXFP8 dense weights for ~7 GiB VRAM savings |
-| `--dtype` | `:operand=bf16` | BF16 Blackwell Tensor Core activations |
-| `--kv-dtype` | `int4` | INT4 MLA latent KV + FP8 GroupIndex cache (`~5.1 GiB` per 1M tokens) |
-| `--max-model-len` | `1048576` | Full native 1M context |
-| `--kv-cache-tokens` | `3145728` | `3× 1M` pooled INT4 KV capacity |
-| `--slots` | `4` | 4 concurrent continuous-batched slots |
-| `--max-batch-rows` | `1024` | Keeps prefill scratch inside 96 GB VRAM with zero warm warnings |
-| `--mtp` / `--spec-len` | `5` / `5` | Built-in 0.85B DFly2 continuous-batched drafter (`BatchDfly`, sliding ring) |
-
-## Other sizes
-
-- Running on a single DGX Spark? See the [1× DGX Spark Tessera recipe](../dgx-spark-1x/README.md) (`5× 1M` INT4 KV, `47.6 tok/s` code).
-- Running across two DGX Sparks? See the [2× DGX Spark TP=2 Tessera recipe](../dgx-spark-2x/README.md) (8,388,608 INT4 KV, 72.1 tok/s code).
-
-## Help
-
-Open an issue on [kindlingai/tessera](https://github.com/kindlingai/tessera/issues) or [kindlingai/recipes](https://github.com/kindlingai/recipes/issues).
-
-## Engine pin
-
-- Engine: [kindlingai/tessera](https://github.com/kindlingai/tessera) `main` (`a3bbeebd988e7890d106cd37e9a40e9684524509` / `v0.5.1+`, includes PRs [#1741](https://github.com/kindlingai/tessera/pull/1741), [#1742](https://github.com/kindlingai/tessera/pull/1742), [#1743](https://github.com/kindlingai/tessera/pull/1743), [#1612](https://github.com/kindlingai/tessera/pull/1612), [#1694](https://github.com/kindlingai/tessera/pull/1694))
-- Weights: [kindlingai/Hy4-flash-exlr8-k2-k3-k4](https://huggingface.co/kindlingai/Hy4-flash-exlr8-k2-k3-k4) (`e423a8517d2ea804d40bece8ec4929e6ff7f73b9`)
-
-## License
-
-Recipe files are Apache-2.0. Model weights are governed by the Tencent Hy License 1.0.
+- 783 requests finished with no errors, after reading 26.6 million prompt tokens.
+- The lowest free GPU memory was 5.2 GiB, and it stayed level.
+- Of 256 answers we could check, 249 were right. All 38 picture answers were right.
+- The longest wait was 39 minutes, and 2 requests took more than 30 minutes. tesserax serves short prompts first, so very long prompts can wait a long time when all 8 sessions are busy.

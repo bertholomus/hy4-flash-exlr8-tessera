@@ -42,14 +42,6 @@ tesserax --recipe git+https://github.com/bertholomus/hy4-flash-exlr8-tessera#250
 Tested: 2026-12-22 on an M5 Ultra with tesserax 0.8.18. 16 sessions ran for 138 minutes: 905 requests finished, with prompts up to 158K tokens and memory never under 37% free. Another 11 prompts of about 128K waited over an hour and hit our test client's time limit.
 <!-- recipes:end -->
 
-## Older recipe, being retested
-
-This one was measured on 2026-12-02 with tesserax 0.5.1. It moves to the table above when it passes a new load test. Its KV size may be too big for current tesserax.
-
-| Target | Recipe | Manifest | INT4 KV Pool | Decode (`code / prose / struct / count`) | Concurrency (`C1 / C2 / C4 / C8`) | Prefill (`8K / 32K / 128K`) | Quality & 128K Needle |
-|---|---|---|---|---|---|---|---|
-| **1× RTX PRO 6000 (96 GB)** | [`rtx-pro-6000-1x/`](rtx-pro-6000-1x/README.md) | `bit350-v3` | **3M (`3× 1M`, `4` slots)** | **217.1 / 99.5 / 262.3 / 290.7 tok/s** | **155.7 / 223.4 / 248.6 / 308.2 tok/s** | **3,006 / 3,700 / 3,271 tok/s** | **GSM8K 98.0% · HumanEval 95.7% · 128K PASS** |
-
 ## Quality against memory
 
 ![Hy4-Flash KL divergence against memory](docs/kl-curve.png)
