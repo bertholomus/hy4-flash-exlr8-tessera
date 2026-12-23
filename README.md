@@ -18,6 +18,7 @@ Then copy the command for your hardware. The first start downloads the weights. 
 | 1x DGX Spark | [Hy4-Flash k4](dgx-spark-1x/) | 3,145,728 int4 | 16 | 0.8.18 or newer |
 | 2x DGX Spark, 256 GB | [Hy4-Flash k4](dgx-spark-2x/) | 8,388,608 int4 | 16 | 0.8.20 or newer |
 | Mac Studio, 256 GB | [Hy4-Flash k4](mac-studio-256gb/) | 4,194,304 bf16 | 16 | 0.8.18 or newer |
+| 1x RTX PRO 6000, 96 GB | [Hy4-Flash bit350-v3](rtx-pro-6000-1x/) | 3,145,728 int4 | 8 | 0.8.20 or newer |
 
 **1x DGX Spark: Hy4-Flash k4**
 
@@ -40,6 +41,14 @@ tesserax --recipe git+https://github.com/bertholomus/hy4-flash-exlr8-tessera#250
 ```
 
 Tested: 2026-12-22 on an M5 Ultra with tesserax 0.8.18. 16 sessions ran for 138 minutes: 905 requests finished, with prompts up to 158K tokens and memory never under 37% free. Another 11 prompts of about 128K waited over an hour and hit our test client's time limit.
+
+**1x RTX PRO 6000, 96 GB: Hy4-Flash bit350-v3**
+
+```bash
+tesserax --recipe git+https://github.com/bertholomus/hy4-flash-exlr8-tessera#92536dca78d2cfd29eea215a54d591a583aca6e1 serve
+```
+
+Tested: 2026-12-23 with tesserax 0.8.20. 8 sessions ran for 43 minutes: 783 requests finished with no errors, with prompts up to 158K tokens and at least 5.2 GiB of GPU memory free. With all 8 sessions busy, the longest wait was 39 minutes.
 <!-- recipes:end -->
 
 ## Quality against memory
