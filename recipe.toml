@@ -1,0 +1,35 @@
+# title: Hy4-Flash k4
+# hardware: 2x DGX Spark, 256 GB
+# min_tesserax: 0.8.20
+# nodes: 2
+# tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 54 minutes: 501 requests finished with no errors, with prompts up to 158K tokens and at least 15 GiB of memory free on each Spark. With all 16 sessions busy, the longest wait was 49 minutes.
+name = "hy4-flash"
+
+[weights]
+hf = "kindlingai/Hy4-flash-exlr8-k2-k3-k4@af09847afc180bef5394a763b49e130388eb2de3"
+
+[lower]
+compute = "bf16"
+
+[serve]
+task = "generate"
+served_model_name = "hy4-flash"
+manifest = "k4"
+mtp = 5
+spec_adaptive = true
+spec_len = 5
+moe = "tp"
+sums = "arx"
+reuse_prefix = true
+sampling_defaults = "model"
+weight_dtype = "mxfp8"
+kv_dtype = "int4"
+slots = 16
+kv_cache_tokens = 8388608
+max_model_len = 1048576
+
+[config."generation_config.json"]
+temperature = 0.6
+top_p = 0.95
+top_k = 20
+min_p = 0.05
