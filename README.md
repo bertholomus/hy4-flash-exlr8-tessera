@@ -7,6 +7,17 @@ Recipes by Bertholomus AI for running Tencent Hy4-Flash (220B-A12B) with [Tesser
 Copy the command for your hardware. The first start downloads the weights. Add `--host 0.0.0.0 --port 8000` to reach the server from other machines.
 
 <!-- recipes:start -->
+| Hardware | Recipe | KV tokens | Sessions | Needs tesserax |
+|---|---|---|---|---|
+| Mac Studio, 256 GB | [Hy4-Flash k4](mac-studio-256gb/) | 4,194,304 bf16 | 16 | 0.8.18 or newer |
+
+**Mac Studio, 256 GB: Hy4-Flash k4**
+
+```bash
+tesserax --recipe git+https://github.com/bertholomus/hy4-flash-exlr8-tessera#250af51a63683e6cf2b2c2a50297313cc3eb02ed serve
+```
+
+Tested: 2026-12-22 on an M5 Ultra with tesserax 0.8.18. 16 sessions ran for 138 minutes: 905 requests finished, with prompts up to 158K tokens and memory never under 37% free. Another 11 prompts of about 128K waited over an hour and hit our test client's time limit.
 <!-- recipes:end -->
 
 ## Older recipes, being retested
