@@ -9,8 +9,11 @@ You need a Mac Studio with 256 GB of memory, about 175 GB of free disk, and tess
 The main [README](https://github.com/bertholomus/hy4-flash-exlr8-tessera#readme) has the one-line command. From a clone of this repo:
 
 ```bash
+ulimit -n 10240
 tesserax --recipe ./mac-studio-256gb serve
 ```
+
+The first line matters on a Mac. macOS lets a Terminal window open 256 files at a time, and loading the weights can need more. If tesserax stops with "Too many open files", this is why.
 
 The first start downloads the weights. Add `--host 0.0.0.0 --port 8000` to reach the server from other machines.
 
