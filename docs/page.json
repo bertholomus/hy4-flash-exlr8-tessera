@@ -19,6 +19,15 @@
   }
  ],
  "businessmark_note": "This run used INT4 KV, as the Spark recipes here do.",
+ "realmark": [
+  {
+   "title": "EXLR8 k4",
+   "hardware": "1x DGX Spark",
+   "score": 1238.7,
+   "grade": "A-",
+   "how": "Our run, 2026-12-23, tesserax 0.8.20. Thinking was off: with it on, the model once thought for all 8,192 tokens an answer may have, and the test stopped."
+  }
+ ],
  "curve": {
   "title": "How close these weights stay to the original",
   "sub": "KL divergence from Tencent's BF16 model. Lower is closer. 0 is the original model.",

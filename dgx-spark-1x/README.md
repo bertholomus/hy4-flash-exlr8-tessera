@@ -26,6 +26,12 @@ tesserax 0.8.18, 2026-12-22, thinking off. We ran the benchmark before and after
 | 2 / 4 / 8 sessions, total | 56.7 / 73.8 / 96.2 tok/s |
 | Reading an 8K / 32K / 128K prompt | 1,494 / 1,527 / 1,472 tok/s |
 
+## Long chats with thinking on
+
+Thinking makes long chats slower to continue. In our RealMark run with thinking on, 35 of 122 requests read the whole chat again, mostly right after a long answer. That took about 48 seconds at 71K tokens and 96 seconds at 139K. With thinking off, no request did this, and a follow-up in a 100K chat started in about a second.
+
+To turn thinking off, send `"chat_template_kwargs": {"enable_thinking": false}` with the request.
+
 ## Load test
 
 16 sessions ran for 65 minutes with a mix of short, 8K, 32K and 128K prompts and pictures. New requests stopped after 40 minutes; the rest of the time finished the queue.
