@@ -58,14 +58,21 @@
    "hardware": "1x RTX PRO 6000",
    "score": 2660.3,
    "grade": "A-",
-   "how": "Our runs, 2026-12-23, tesserax 0.8.20. Thinking was off: with it on, one answer hit the 8,192-token limit and the test stopped."
+   "how": "Our runs, 2026-12-23 and 12-24, tesserax 0.8.20. Thinking was off: with it on, one answer hit the 8,192-token limit and the test stopped."
+  },
+  {
+   "title": "EXLR8 k4",
+   "hardware": "2x DGX Spark",
+   "score": 1626.8,
+   "grade": "B+",
+   "how": "Our runs, 2026-12-23 and 12-24, tesserax 0.8.20. Thinking was off: with it on, one answer hit the 8,192-token limit and the test stopped."
   },
   {
    "title": "EXLR8 k4",
    "hardware": "1x DGX Spark",
    "score": 1238.7,
    "grade": "A-",
-   "how": "Our runs, 2026-12-23, tesserax 0.8.20. Thinking was off: with it on, one answer hit the 8,192-token limit and the test stopped."
+   "how": "Our runs, 2026-12-23 and 12-24, tesserax 0.8.20. Thinking was off: with it on, one answer hit the 8,192-token limit and the test stopped."
   }
  ],
  "curve": {
