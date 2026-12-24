@@ -23,7 +23,7 @@ Speeds are tok/s. One session writes code; many sessions are the total of all of
 
 ## Run a recipe
 
-The table shows the oldest tesserax each recipe works with. To install 0.8.20:
+Each recipe says which tesserax it needs at least. Version 0.8.20 works with all of them:
 
 ```bash
 npm install -g @kindlingai/tessera@0.8.20
