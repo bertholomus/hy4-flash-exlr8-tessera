@@ -11,14 +11,14 @@ Tested settings for running Hy4-Flash with [Tessera](https://github.com/kindling
 ## Measured speed
 
 <!-- speeds:start -->
-| Hardware | Recipe | 1 session | Many sessions | Prefill | Context | KV tokens |
+| Hardware | Recipe | 1<br>session | 8<br>sessions | Prefill,<br>32K | Context | KV tokens |
 |---|---|---|---|---|---|---|
-| 1x DGX Spark | [Hy4-Flash k4](#1x-dgx-spark-hy4-flash-k4) | **48.4** | **96.2** (8 sessions) | **1,527** (32K) | 1M | 3,145,728 int4 |
-| 2x DGX Spark, 256 GB | [Hy4-Flash k4](#2x-dgx-spark-256-gb-hy4-flash-k4) | **72.1** | **154.2** (8 sessions) | **2,479** (32K) | 1M | 8,388,608 int4 |
-| Mac Studio, 256 GB | [Hy4-Flash k4](#mac-studio-256-gb-hy4-flash-k4) | **100.3** | **155.4** (8 sessions) | **1,464** (32K) | 1M | 4,194,304 bf16 |
-| 1x RTX PRO 6000, 96 GB | [Hy4-Flash bit350-v3](#1x-rtx-pro-6000-96-gb-hy4-flash-bit350-v3) | **213.4** | **448.9** (8 sessions) | **4,738** (32K) | 1M | 3,145,728 int4 |
+| 1x&nbsp;DGX&nbsp;Spark | [k4](#1x-dgx-spark-hy4-flash-k4) | **48.4** | **96.2** | **1,527** | 1M | 3,145,728&nbsp;int4 |
+| 2x&nbsp;DGX&nbsp;Spark, 256&nbsp;GB | [k4](#2x-dgx-spark-256-gb-hy4-flash-k4) | **72.1** | **154.2** | **2,479** | 1M | 8,388,608&nbsp;int4 |
+| Mac&nbsp;Studio, 256&nbsp;GB | [k4](#mac-studio-256-gb-hy4-flash-k4) | **100.3** | **155.4** | **1,464** | 1M | 4,194,304&nbsp;bf16 |
+| 1x&nbsp;RTX&nbsp;PRO&nbsp;6000, 96&nbsp;GB | [bit350-v3](#1x-rtx-pro-6000-96-gb-hy4-flash-bit350-v3) | **213.4** | **448.9** | **4,738** | 1M | 3,145,728&nbsp;int4 |
 
-Speeds are tok/s. One session writes code; many sessions are the total of all of them; prefill is reading a new prompt. How each one was measured is on its card.
+Speeds are tok/s. One session writes code. With more sessions, the number is the total of all of them. Prefill is reading a new prompt. How each one was measured is on its card.
 <!-- speeds:end -->
 
 ## Run a recipe
