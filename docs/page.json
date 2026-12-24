@@ -62,6 +62,13 @@
   },
   {
    "title": "EXLR8 k4",
+   "hardware": "Mac Studio",
+   "score": 1661.9,
+   "grade": "A-",
+   "how": "Our runs, 2026-12-23 and 12-24, tesserax 0.8.20. Thinking was off: with it on, one answer hit the 8,192-token limit and the test stopped."
+  },
+  {
+   "title": "EXLR8 k4",
    "hardware": "2x DGX Spark",
    "score": 1626.8,
    "grade": "B+",
