@@ -97,7 +97,7 @@ curl http://localhost:8000/v1/chat/completions \
 
 [![BusinessMark results](docs/businessmark.svg)](https://github.com/kindlingai/businessmark/blob/main/leaderboard/LEADERBOARD.md)
 
-[BusinessMark](https://github.com/kindlingai/businessmark) gives the model office jobs such as bookkeeping and booking calls. The strictest number is the first one: a job counts only when all 3 tries are right. This run used INT4 KV, as the Spark recipes here do.
+[BusinessMark](https://github.com/kindlingai/businessmark) gives the model office jobs such as bookkeeping and booking calls. The strictest number is the first one: a job counts only when all 3 tries are right. Both runs used INT4 KV, as the Spark and RTX PRO 6000 recipes here do. bit350-v3 solved one job more than k4, but 24 jobs are too few to say which one is better. The bit350-v3 result is our own run with this repo's recipe. The k4 result comes from the BusinessMark leaderboard.
 
 ### RealMark
 
