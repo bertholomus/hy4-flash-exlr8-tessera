@@ -30,6 +30,12 @@ RTX PRO 6000 Blackwell Max-Q at 325 W, tesserax 0.8.20, 2026-12-23, thinking off
 
 Right after the start, before the load test, 2 and 4 sessions were much slower: 67 and 147 tok/s in total. The other results were about the same.
 
+## Long chats with thinking on
+
+Thinking makes some follow-ups slower. In our BusinessMark run with thinking on, 143 of 1,254 requests in chats over 8,000 tokens read the whole chat again. At 70K to 100K tokens that took about 25 seconds. The other requests of that size started in under a second.
+
+To turn thinking off, send `"chat_template_kwargs": {"enable_thinking": false}` with the request.
+
 ## Load test
 
 8 sessions ran for 43 minutes with a mix of short, 8K, 32K and 128K prompts and pictures.

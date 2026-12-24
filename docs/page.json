@@ -13,19 +13,59 @@
  ],
  "businessmark": [
   {
+   "title": "EXLR8 bit350-v3",
+   "on": "1x RTX PRO 6000",
+   "run": {
+    "solved": 15,
+    "tasks": 24,
+    "core_solved": 0,
+    "core_tasks": 0,
+    "packs_solved": 15,
+    "packs_tasks": 24,
+    "pass_rate_pct": 88.89,
+    "passed_runs": 64,
+    "total_runs": 72,
+    "unsafe_runs": 1,
+    "median_wall_min": 5.63,
+    "quality_pct": 97.26,
+    "speed": 42.9,
+    "domains": {
+     "appointment_setting": 92.73,
+     "accounting": 97.91,
+     "network_security": 97.27,
+     "agency_ops": 99.27,
+     "local_seo": 96.61,
+     "web_delivery": 99.78
+    },
+    "engine": {
+     "version": "0.8.20"
+    },
+    "verified": {
+     "date": "2026-12-23"
+    }
+   }
+  },
+  {
    "title": "EXLR8 k4",
    "businessmark": "hy4-flash-exlr8-k4-tp1",
    "on": "1x DGX Spark"
   }
  ],
- "businessmark_note": "This run used INT4 KV, as the Spark recipes here do.",
+ "businessmark_note": "Both runs used INT4 KV, as the Spark and RTX PRO 6000 recipes here do. bit350-v3 solved one job more than k4, but 24 jobs are too few to say which one is better. The bit350-v3 result is our own run with this repo's recipe. The k4 result comes from the BusinessMark leaderboard.",
  "realmark": [
+  {
+   "title": "EXLR8 bit350-v3",
+   "hardware": "1x RTX PRO 6000",
+   "score": 2660.3,
+   "grade": "A-",
+   "how": "Our runs, 2026-12-23, tesserax 0.8.20. Thinking was off: with it on, one answer hit the 8,192-token limit and the test stopped."
+  },
   {
    "title": "EXLR8 k4",
    "hardware": "1x DGX Spark",
    "score": 1238.7,
    "grade": "A-",
-   "how": "Our run, 2026-12-23, tesserax 0.8.20. Thinking was off: with it on, one answer hit the 8,192-token limit and the test stopped."
+   "how": "Our runs, 2026-12-23, tesserax 0.8.20. Thinking was off: with it on, one answer hit the 8,192-token limit and the test stopped."
   }
  ],
  "curve": {
