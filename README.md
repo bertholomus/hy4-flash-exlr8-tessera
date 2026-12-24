@@ -97,6 +97,12 @@ curl http://localhost:8000/v1/chat/completions \
 [![BusinessMark results](docs/businessmark.svg)](https://github.com/kindlingai/businessmark/blob/main/leaderboard/LEADERBOARD.md)
 
 [BusinessMark](https://github.com/kindlingai/businessmark) gives the model office jobs such as bookkeeping and booking calls. The strictest number is the first one: a job counts only when all 3 tries are right. This run used INT4 KV, as the Spark recipes here do.
+
+### RealMark
+
+![RealMark results](docs/realmark.svg)
+
+[RealMark](https://github.com/kindlingai/realmark) times the short back-and-forth steps an agent makes on a long history, with 1, 2 and 4 sessions.
 <!-- quality:end -->
 
 <!-- weights:start -->
