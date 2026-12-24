@@ -59,6 +59,7 @@ Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 with tesserax 0.8.20. 16 sess
 [![Hy4-Flash k4 on Mac Studio, 256 GB: 100.3 tok/s for one session, 155.4 tok/s in total for 8 sessions, 1,464 tok/s prefill, 1M tokens of context](docs/cards/mac-studio-256gb.svg)](mac-studio-256gb/)
 
 ```bash
+ulimit -n 10240   # macOS allows 256 open files by default, and loading can need more
 tesserax --recipe git+https://github.com/bertholomus/hy4-flash-exlr8-tessera#250af51a63683e6cf2b2c2a50297313cc3eb02ed serve
 ```
 
