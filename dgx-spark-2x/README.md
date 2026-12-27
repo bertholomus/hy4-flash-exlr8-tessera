@@ -1,6 +1,6 @@
 # Hy4-Flash on two DGX Sparks
 
-Runs Hy4-Flash k4 split across two DGX Sparks with 8,388,608 tokens of INT4 KV shared by up to 16 sessions, up to 1M tokens of context per session, and the built-in DFly2 drafter. It reads pictures too.
+Runs Hy4-Flash k4 split across two DGX Sparks with 10,354,688 tokens of INT4 KV shared by up to 16 sessions, up to 1M tokens of context per session, and the built-in DFly2 drafter. It reads pictures too.
 
 ## Run it
 

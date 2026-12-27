@@ -2,7 +2,7 @@
 # hardware: 2x DGX Spark, 256 GB
 # min_tesserax: 0.8.20
 # nodes: 2
-# tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 54 minutes: 501 requests finished with no errors, with prompts up to 158K tokens and at least 15 GiB of memory free on each Spark. With all 16 sessions busy, the longest wait was 49 minutes.
+# tested: 2026-12-23 with tesserax 0.8.18 and 0.8.20. 16 sessions tested at 10,446,848 INT4 KV kept 7,124 and 8,271 MiB free with zero swap growth, and 501 mixed requests finished with no errors (rounded down to 10,354,688).
 name = "hy4-flash"
 
 [weights]
@@ -25,7 +25,7 @@ sampling_defaults = "model"
 weight_dtype = "mxfp8"
 kv_dtype = "int4"
 slots = 16
-kv_cache_tokens = 8388608
+kv_cache_tokens = 10354688
 max_model_len = 1048576
 
 [config."generation_config.json"]
