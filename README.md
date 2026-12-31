@@ -48,7 +48,7 @@ Needs tesserax 0.8.18 or newer. Tested: 2026-12-23 with tesserax 0.8.18 and 0.8.
 
 [![Hy4-Flash k4 on 2x DGX Spark, 256 GB: 72.1 tok/s for one session, 154.2 tok/s in total for 8 sessions, 2,479 tok/s prefill, 1M tokens of context](docs/cards/dgx-spark-2x.svg)](dgx-spark-2x/)
 
-Needs 2 tesserax processes, one per machine or GPU. See [dgx-spark-2x/README.md](dgx-spark-2x/README.md#run-it) for the commands. The recipe is `git+https://github.com/bertholomus/hy4-flash-exlr8-tessera#2f41eddfccd912884286edd52f84d8f2695ed700`.
+Needs 2 tesserax processes, one per machine or GPU. See [dgx-spark-2x/README.md](dgx-spark-2x/README.md#run-it) for the commands. The recipe is `git+https://github.com/bertholomus/hy4-flash-exlr8-tessera#d82fb3f21d00ff0fbbf8f8eaf6c596dea7f2d8bd`.
 
 Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 with tesserax 0.8.18 and 0.8.20. 16 sessions tested at 10,446,848 INT4 KV kept 7,124 and 8,271 MiB free with zero swap growth, and 501 mixed requests finished with no errors (rounded down to 10,354,688).
 
