@@ -10,7 +10,14 @@ You need two DGX Sparks (128 GB each) joined by their fast network ports (Connec
 npm install -g @kindlingai/tessera@0.8.20
 ```
 
-Each Spark runs its own tesserax process. Replace `<spark1-ip>` and `<spark2-ip>` with the addresses of the fast network ports. From a clone of this repo on both, start:
+Each Spark runs its own tesserax process. From a clone of this repo on both Sparks, pre-fetch the weights before starting `serve`:
+
+```bash
+# On both Sparks
+tesserax --recipe ./dgx-spark-2x fetch
+```
+
+Replace `<spark1-ip>` and `<spark2-ip>` with the addresses of the fast network ports, then start both ranks:
 
 ```bash
 # On the second Spark
@@ -23,6 +30,8 @@ tesserax --recipe ./dgx-spark-2x serve \
   --rank 0 --peers <spark1-ip>:19462,<spark2-ip>:19462 \
   --verbs rocep1s0f0:5,roceP2p1s0f0:5 --port 8000
 ```
+
+Multi-rank `serve` pauses at `sync peers` right after fetching small weight headers until both Sparks join. Pre-fetching first keeps one Spark from timing out while the other downloads.
 
 `--verbs` names the network devices to use, each with its GID index. These are the values from our test. Yours may differ: `ibv_devices` lists the names and `show_gids` lists the indexes.
 
